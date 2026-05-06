@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.cursor/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# FastF1 cache (large, downloaded per-machine)
+data/.fastf1_cache/
+
+# Logs
+logs/*.log
+logs/**/*.log
+!logs/.gitkeep
+
+# Data artifacts (generated at runtime)
+data/**/*.json
+data/**/*.csv
+data/**/*.pkl
+!data/.gitkeep
+
+data/lap_feature_store/*
+
+
+# Docker volumes & runtime data
+deployment/docker/volumes/
+
+# AWS deployment (keep files locally, ignore in git)
+deployment/aws/
+
+guides_learning/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+linkedin.md
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# UV lock file
+uv.lock

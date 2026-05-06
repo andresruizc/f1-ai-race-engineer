@@ -1,0 +1,342 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 18% 97%;
+    --foreground: 224 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 20% 10%;
+    --primary: 0 95% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 16% 93%;
+    --secondary-foreground: 224 20% 10%;
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 38%;
+    --accent: 0 72% 94%;
+    --accent-foreground: 0 88% 38%;
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 14% 84%;
+    --input: 220 14% 84%;
+    --ring: 0 95% 45%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 220 16% 12%;
+    --foreground: 0 0% 100%;
+    --card: 220 14% 16%;
+    --card-foreground: 0 0% 100%;
+    --popover: 220 14% 16%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 95% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 12% 22%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 10% 20%;
+    --muted-foreground: 0 0% 82%;
+    --accent: 220 10% 22%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 76% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 10% 30%;
+    --input: 220 10% 30%;
+    --ring: 0 95% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      linear-gradient(120deg, rgba(225, 6, 0, 0.05) 0%, transparent 35%),
+      linear-gradient(300deg, rgba(0, 0, 0, 0.03) 0%, transparent 45%),
+      radial-gradient(circle, rgba(20, 20, 20, 0.08) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+    background-position: 0 0, 0 0, 0 0, 0 0;
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      linear-gradient(120deg, rgba(225, 6, 0, 0.12) 0%, transparent 36%),
+      linear-gradient(300deg, rgba(255, 255, 255, 0.07) 0%, transparent 52%),
+      radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+  }
+  
+  /* Force white text in dark mode for better readability */
+  .dark {
+    color: white;
+  }
+  
+  /* Ensure all text variants are white/light in dark mode */
+  .dark .text-muted-foreground {
+    color: rgba(255, 255, 255, 0.78);
+  }
+  
+  .dark .text-foreground {
+    color: white;
+  }
+  
+  /* Handle opacity variants */
+  .dark [class*="text-foreground/"],
+  .dark [class*="text-muted-foreground/"] {
+    color: rgba(255, 255, 255, 0.82);
+  }
+  
+  /* Specific opacity overrides */
+  .dark .text-foreground\/70,
+  .dark .text-muted-foreground\/70 {
+    color: rgba(255, 255, 255, 0.75);
+  }
+  
+  .dark .text-foreground\/80,
+  .dark .text-muted-foreground\/80 {
+    color: rgba(255, 255, 255, 0.84);
+  }
+  
+  .dark .text-foreground\/90,
+  .dark .text-muted-foreground\/90 {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  /* Sections and subsections in sources - ensure white text */
+  .dark [class*="text-muted-foreground/60"] {
+    color: rgba(255, 255, 255, 0.72);
+  }
+  
+  /* Links in sections should be white/light in dark mode */
+  .dark a:not(.text-primary):not(.text-destructive) {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .dark a:not(.text-primary):not(.text-destructive):hover {
+    color: rgba(255, 255, 255, 1);
+  }
+  
+  /* List items in sections */
+  .dark li {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  /* Keep semantic colors visible (primary, destructive, etc.) */
+  .dark .text-primary {
+    color: hsl(var(--primary));
+  }
+  
+  .dark .text-destructive {
+    color: hsl(var(--destructive));
+  }
+}
+
+/* Custom scrollbar */
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+/* Toast animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Question suggestions animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Shimmer effect for loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Gradient animation for backgrounds */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Markdown styles */
+@layer components {
+  .prose {
+    @apply text-sm leading-relaxed;
+  }
+  
+  .prose p {
+    @apply mb-2 last:mb-0;
+  }
+  
+  .prose h1 {
+    @apply text-xl font-bold mb-2 mt-4 first:mt-0;
+  }
+  
+  .prose h2 {
+    @apply text-lg font-semibold mb-2 mt-3 first:mt-0;
+  }
+  
+  .prose h3 {
+    @apply text-base font-semibold mb-2 mt-2 first:mt-0;
+  }
+  
+  .prose ul,
+  .prose ol {
+    @apply mb-2 space-y-1;
+  }
+  
+  .prose ul {
+    @apply list-disc list-outside ml-4;
+  }
+  
+  .prose ol {
+    @apply list-decimal list-outside ml-4;
+  }
+  
+  .prose li {
+    @apply pl-1;
+  }
+  
+  .prose code {
+    @apply bg-muted-foreground/20 px-1 py-0.5 rounded text-xs font-mono;
+  }
+  
+  .prose pre {
+    @apply bg-muted-foreground/20 p-2 rounded text-xs font-mono overflow-x-auto mb-2;
+  }
+  
+  .prose pre code {
+    @apply bg-transparent p-0;
+  }
+  
+  .prose blockquote {
+    @apply border-l-4 border-foreground/30 pl-4 italic my-2;
+  }
+  
+  .prose strong {
+    @apply font-semibold;
+  }
+  
+  .prose em {
+    @apply italic;
+  }
+  
+  .prose a {
+    @apply text-blue-500 hover:underline;
+  }
+  
+  .prose table {
+    @apply w-full border-collapse mb-2;
+  }
+  
+  .prose th,
+  .prose td {
+    @apply border border-foreground/20 px-2 py-1;
+  }
+  
+  .prose th {
+    @apply font-semibold bg-muted-foreground/10;
+  }
+  
+  .prose hr {
+    @apply border-t border-foreground/20 my-4;
+  }
+}
+
+/* Dashboard readability improvements */
+@layer components {
+  .dashboard-readable {
+    font-size: 14px;
+  }
+
+  .dashboard-readable .text-\[7px\] {
+    font-size: 10px !important;
+  }
+
+  .dashboard-readable .text-\[8px\] {
+    font-size: 11px !important;
+  }
+
+  .dashboard-readable .text-\[9px\] {
+    font-size: 12px !important;
+  }
+
+  .dashboard-readable .text-\[10px\] {
+    font-size: 13px !important;
+  }
+
+  .dashboard-readable .text-\[11px\] {
+    font-size: 14px !important;
+  }
+
+  /* Slightly increase contrast for secondary text in light mode */
+  .dashboard-readable .text-muted-foreground {
+    color: hsl(220 10% 32%);
+  }
+
+  .dark .dashboard-readable .text-muted-foreground {
+    color: hsl(0 0% 84%);
+  }
+}
+

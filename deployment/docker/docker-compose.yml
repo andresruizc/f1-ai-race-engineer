@@ -1,0 +1,59 @@
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: f1-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../../.env
+    environment:
+      # Host browser uses :3001; inside the stack Next still listens on :3000 (see ports mapping).
+      - API__CORS_ORIGINS=http://localhost:3001,http://localhost:3000,http://frontend:3000
+    volumes:
+      - fastf1_cache:/app/data/.fastf1_cache
+    restart: unless-stopped
+    networks:
+      - f1-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+      args:
+        # Same-origin /api/* proxy from Next → API container (avoids browser CORS).
+        NEXT_PUBLIC_API_URL: ""
+        API_PROXY_TARGET: http://api:8000
+    container_name: f1-frontend
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=production
+      # Runtime target for app/api/chat/route.ts (build-time rewrites do not set process.env in the runner image).
+      - API_PROXY_TARGET=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - f1-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  f1-network:
+    driver: bridge
+
+volumes:
+  fastf1_cache:

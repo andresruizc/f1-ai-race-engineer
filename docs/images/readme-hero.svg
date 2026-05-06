@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="280" viewBox="0 0 920 280" role="img" aria-label="F1 AI Race Engineer banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="50%" style="stop-color:#1e1b4b"/>
+      <stop offset="100%" style="stop-color:#0c4a6e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ef4444"/>
+      <stop offset="100%" style="stop-color:#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="280" rx="16" fill="url(#bg)"/>
+  <!-- checkered strip -->
+  <g opacity="0.15">
+    <rect x="0" y="220" width="920" height="60" fill="#fff"/>
+    <g fill="#000">
+      <rect x="0" y="220" width="40" height="30"/><rect x="80" y="220" width="40" height="30"/><rect x="160" y="220" width="40" height="30"/>
+      <rect x="240" y="220" width="40" height="30"/><rect x="320" y="220" width="40" height="30"/><rect x="400" y="220" width="40" height="30"/>
+      <rect x="40" y="250" width="40" height="30"/><rect x="120" y="250" width="40" height="30"/><rect x="200" y="250" width="40" height="30"/>
+      <rect x="280" y="250" width="40" height="30"/><rect x="360" y="250" width="40" height="30"/><rect x="440" y="250" width="40" height="30"/>
+    </g>
+  </g>
+  <text x="460" y="95" text-anchor="middle" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="42" font-weight="700">F1 AI Race Engineer</text>
+  <text x="460" y="138" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18">Replay · Strategy · Telemetry · Pit-wall chat  grounded in FastF1</text>
+  <rect x="310" y="168" width="300" height="6" rx="3" fill="url(#accent)"/>
+  <text x="460" y="205" text-anchor="middle" fill="#64748b" font-family="ui-monospace, monospace" font-size="13">Next.js · FastAPI · LiteLLM · fastf1</text>
+</svg>
